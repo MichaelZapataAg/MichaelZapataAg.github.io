@@ -80,6 +80,10 @@ const t = {
     es: "Creative Frontend Developer",
     en: "Creative Frontend Developer",
   },
+  degree: {
+    es: "Ingeniero en Diseño de Entretenimiento Digital · UPB",
+    en: "Digital Entertainment Design Engineer · UPB",
+  },
   desc: {
     es: "No te aburro con líneas genéricas, dejo que mis visuales hablen por mí. Código crudo, experiencias memorables y píxeles en tres dimensiones disparados al navegador.",
     en: "I won't bore you with generic lines, I let my visuals speak for me. Raw code, memorable experiences, and 3D pixels fired into the browser.",
@@ -111,8 +115,8 @@ const t = {
   },
   projects_title: { es: "PROYECTOS", en: "PROJECTS" },
   dimensios_desc: {
-    es: "Un portal inmersivo construido con React Three Fiber. Este experimento demuestra el uso de shaders procedimentales y físicas 3D aplicadas directamente al navegador moderno, rompiendo lo estático. Integra además la capacidad técnica de cargar interactivamente y probar tus propios modelos 3D.",
-    en: "An immersive portal built with React Three Fiber. This experiment demonstrates the use of procedural shaders and 3D physics applied directly to the modern browser, breaking away from static pages. It also integrates the technical capability to interactively load and test your own 3D models.",
+    es: "Visor y configurador 3D en el navegador, hecho con Three.js sobre Astro. Carga tus propios modelos (GLTF, OBJ o FBX), cambia el color, la metalicidad y la rugosidad del material en tiempo real y descarga la imagen final.",
+    en: "A 3D viewer and configurator in the browser, built with Three.js on Astro. Load your own models (GLTF, OBJ or FBX), change the material's color, metalness and roughness in real time, and download the final image.",
   },
   interactive_experience: {
     es: "Experiencia 3D Interactiva",
@@ -178,7 +182,6 @@ const t = {
     es: "Slot de basketball callejero 6×4 con cluster pays, tumbles y multiplicadores en escalera hasta 200x. Igual que en Kash Smash, fui el desarrollador: frontend y backend completos sobre Stake Engine, con el arte del equipo del estudio.",
     en: "Street-basketball 6×4 cluster-pays slot with tumbles and a multiplier ladder up to 200x. As with Kash Smash, I was the developer: full frontend and backend on Stake Engine, with the studio team's art.",
   },
-  play_stake: { es: "Jugarlo en Stake", en: "Play it on Stake" },
   alt_kash: {
     es: "Tile oficial de Kash Smash: Kash con su bate y un lingote de oro",
     en: "Official Kash Smash tile: Kash holding his bat and a gold bar",
@@ -900,13 +903,6 @@ const schema = {
                     class="bg-black text-white px-3 py-1 text-xs sm:text-sm font-bold uppercase mb-2 inline-block"
                     >{t.slot_tag[lang]}</span
                   >
-                  <a
-                    href={links.kash}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="font-body text-xl md:text-2xl font-bold block hover:text-[#A34FD8] transition-colors sound-hover"
-                    >{t.play_stake[lang]} →</a
-                  >
                 </div>
                 <div class="z-10 relative">
                   <p class="font-body text-xs md:text-sm font-medium mt-2 opacity-70">
@@ -985,13 +981,6 @@ const schema = {
                   <span
                     class="bg-black text-white px-3 py-1 text-xs sm:text-sm font-bold uppercase mb-2 inline-block"
                     >{t.slot_tag[lang]}</span
-                  >
-                  <a
-                    href={links.dead}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="font-body text-xl md:text-2xl font-bold block hover:text-[#F24D28] transition-colors sound-hover"
-                    >{t.play_stake[lang]} →</a
                   >
                 </div>
                 <div class="z-10 relative">
@@ -1097,6 +1086,11 @@ const schema = {
               class="text-xl sm:text-2xl md:text-3xl font-display font-black leading-tight uppercase relative z-10 pl-16 md:pl-24 break-words hyphens-auto"
             >
               {t.job[lang]}
+            </p>
+            <p
+              class="mt-4 text-sm sm:text-base md:text-lg font-body font-bold uppercase tracking-wide"
+            >
+              {t.degree[lang]}
             </p>
             <p
               class="mt-6 text-lg sm:text-xl md:text-2xl font-body font-medium leading-relaxed"
