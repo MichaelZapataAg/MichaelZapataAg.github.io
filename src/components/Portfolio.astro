@@ -1244,6 +1244,8 @@ const schema = {
       const AudioContext =
         window.AudioContext || (window as any).webkitAudioContext;
       let audioCtx: AudioContext | null = null;
+      // Volumen general de los efectos (1 = el nivel original).
+      const SFX_VOLUME = 0.3;
       let soundMuted = localStorage.getItem("soundMuted") === "1";
 
       const soundToggle = document.getElementById("sound-toggle");
@@ -1274,7 +1276,7 @@ const schema = {
         osc.type = "square";
         osc.frequency.setValueAtTime(150, ctx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.1);
-        gainNode.gain.setValueAtTime(0.015, ctx.currentTime);
+        gainNode.gain.setValueAtTime(0.015 * SFX_VOLUME, ctx.currentTime);
         gainNode.gain.exponentialRampToValueAtTime(
           0.0001,
           ctx.currentTime + 0.1,
@@ -1355,7 +1357,7 @@ const schema = {
               800,
               audioCtx.currentTime + 0.1,
             );
-            gain.gain.setValueAtTime(0.005, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.005 * SFX_VOLUME, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(
               0.0001,
               audioCtx.currentTime + 0.1,
